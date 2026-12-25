@@ -1,0 +1,3 @@
+html{scroll-behavior:smooth}
+body{margin:0;background:#171B19}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
