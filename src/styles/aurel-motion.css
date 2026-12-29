@@ -1,0 +1,110 @@
+/* AUREL luxury motion layer — soft, restrained, transform/opacity only.
+   Page transitions, staggered reveals, hero parallax, image-mask reveals,
+   champagne sheen hovers, scroll progress. Reduced-motion: fully flat. */
+
+::selection{background:var(--au-champagne);color:var(--au-obsidian)}
+
+/* ---- Page transition (SPA route change) ---- */
+.au-page{animation:au-page-in 720ms var(--au-ease) both}
+@keyframes au-page-in{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:none}
+}
+/* Champagne veil sweep on route change */
+.au-page::before{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;
+  background:linear-gradient(105deg,transparent 30%,rgba(216,200,173,.16) 50%,transparent 70%);
+  transform:translateX(-110%);animation:au-veil 1100ms var(--au-ease) 60ms both}
+@keyframes au-veil{to{transform:translateX(110%)}}
+
+/* ---- Scroll progress hairline ---- */
+.au-scroll-progress{position:fixed;top:0;left:0;height:2px;width:100%;z-index:95;
+  transform-origin:0 50%;transform:scaleX(var(--au-scroll,0));
+  background:linear-gradient(90deg,var(--au-sand),var(--au-champagne))}
+
+/* ---- Hero entrance choreography (inner pages) ---- */
+.aup-hero-in>*{animation:au-rise 900ms var(--au-ease) both}
+.aup-hero-in>*:nth-child(1){animation-delay:80ms}
+.aup-hero-in>*:nth-child(2){animation-delay:200ms}
+.aup-hero-in>*:nth-child(3){animation-delay:340ms}
+.aup-hero-in>*:nth-child(4){animation-delay:480ms}
+.aup-hero-in>*:nth-child(5){animation-delay:600ms}
+@keyframes au-rise{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:none}
+}
+.aup-hero-over span{transform-origin:left;animation:au-line 1100ms var(--au-ease) 300ms both}
+@keyframes au-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* Hero photo: slow cinematic settle + JS parallax via --au-py */
+.aup-hero-img{transform:scale(1.08) translateY(var(--au-py,0px));
+  animation:au-hero-settle 2400ms var(--au-ease) both;will-change:transform}
+@keyframes au-hero-settle{from{opacity:.18}to{opacity:.46}}
+
+/* ---- Staggered scroll reveals (JS adds .au-rv, IO adds .au-in) ---- */
+.au-rv{opacity:0;transform:translateY(34px);
+  transition:opacity 880ms var(--au-ease),transform 880ms var(--au-ease);
+  transition-delay:var(--au-rv-delay,0ms)}
+.au-rv.au-in{opacity:1;transform:none}
+/* Image-mask reveal: clip opens while photo settles from scale */
+.au-rv-img{clip-path:inset(6% 4% 6% 4% round 20px);opacity:0;
+  transition:clip-path 1100ms var(--au-ease),opacity 700ms var(--au-ease);
+  transition-delay:var(--au-rv-delay,0ms)}
+.au-rv-img.au-in{clip-path:inset(0 0 0 0 round 20px);opacity:1}
+.au-rv-img img{transform:scale(1.12);transition:transform 1400ms var(--au-ease)}
+.au-rv-img.au-in img{transform:scale(1)}
+.au-rv-img:hover img{transform:scale(1.045)}
+
+/* ---- Champagne sheen sweep on primary actions & cards ---- */
+.au-btn{position:relative;overflow:hidden;isolation:isolate}
+.au-btn::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(105deg,transparent 35%,rgba(216,200,173,.38) 50%,transparent 65%);
+  transform:translateX(-120%);transition:transform 760ms var(--au-ease)}
+.au-btn:hover::after{transform:translateX(120%)}
+.au-btn:active{transform:translateY(1px) scale(.99)}
+
+.aup-service-card,.auh-card{position:relative}
+.aup-service-card::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 40%,rgba(216,200,173,.20) 50%,transparent 60%);
+  transform:translateX(-130%);transition:transform 900ms var(--au-ease)}
+.aup-service-card:hover::after{transform:translateX(130%)}
+
+/* ---- Editorial link underline draw ---- */
+.aup-footer a,.aup-prose a{position:relative}
+.aup-prose a{text-decoration:none;color:var(--au-sand);font-weight:600}
+.aup-footer nav a::after,.aup-prose a::after{content:"";position:absolute;left:0;bottom:-3px;
+  width:100%;height:1px;background:var(--au-champagne);transform:scaleX(0);
+  transform-origin:right;transition:transform 480ms var(--au-ease)}
+.aup-footer nav a:hover::after,.aup-prose a:hover::after{transform:scaleX(1);transform-origin:left}
+
+/* ---- Booking / admin step + panel entrances ---- */
+.aup-choice,.aup-day,.aup-time{transition:transform 320ms var(--au-ease),background 320ms,border-color 320ms,box-shadow 320ms}
+.aup-choice:hover,.aup-day:not(:disabled):hover,.aup-time:not(:disabled):hover{
+  transform:translateY(-2px);box-shadow:var(--au-shadow-sm)}
+.aup-choice:active,.aup-day:active,.aup-time:active{transform:scale(.98)}
+.aup-admin-table tbody tr{transition:background 260ms}
+.aup-admin-table tbody tr:hover{background:rgba(216,200,173,.14)}
+
+/* ---- Gallery / filter entrances ---- */
+.aup-gallery-grid>*{animation:au-rise 700ms var(--au-ease) both}
+.aup-gallery-grid>*:nth-child(2){animation-delay:70ms}
+.aup-gallery-grid>*:nth-child(3){animation-delay:140ms}
+.aup-gallery-grid>*:nth-child(4){animation-delay:210ms}
+.aup-gallery-grid>*:nth-child(5){animation-delay:280ms}
+.aup-gallery-grid>*:nth-child(6){animation-delay:350ms}
+.aup-lightbox{animation:au-fade-zoom 520ms var(--au-ease) both}
+@keyframes au-fade-zoom{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+
+/* ---- FAQ smooth open ---- */
+.aup-faq-item p{animation:au-rise 520ms var(--au-ease) both}
+
+/* ---- Footer giant word gentle drift ---- */
+.auh-footer-giant{transform:translateY(var(--au-gy,0px));transition:transform 120ms linear}
+
+@media(prefers-reduced-motion:reduce){
+  .au-page,.au-page::before,.aup-hero-in>*,.aup-hero-over span,.aup-hero-img,
+  .aup-gallery-grid>*,.aup-lightbox,.aup-faq-item p{animation:none}
+  .au-page::before{display:none}
+  .au-rv,.au-rv-img{opacity:1;transform:none;clip-path:none;transition:none}
+  .au-rv-img img{transform:none;transition:none}
+  .au-btn::after,.aup-service-card::after{display:none}
+  .auh-footer-giant{transform:none}
+}
